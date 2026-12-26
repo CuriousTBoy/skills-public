@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "patterns": [
+    {
+      "id": "behavior.download_pipe_shell",
+      "severity": "P1",
+      "category": "S7",
+      "desc": "下载远程内容并直接交给 shell/解释器执行",
+      "regex": "(?i)\\b(?:curl|wget)\\b[^\\n|]{0,200}\\|\\s*(?:sudo\\s+)?(?:ba)?sh\\b|\\b(?:Invoke-WebRequest|irm|iwr)\\b[^\\n|]{0,200}\\|\\s*(?:iex|Invoke-Expression)\\b"
+    },
+    {
+      "id": "behavior.credential_dir_access",
+      "severity": "P1",
+      "category": "S7",
+      "desc": "代码引用本机凭据目录（ssh/aws/gnupg/kube/docker）",
+      "regex": "(?i)(?:~|\\$HOME|%USERPROFILE%|\\$\\{?HOME\\}?)[/\\\\]+\\.(?:ssh|aws|gnupg|kube|docker)[/\\\\]"
+    },
+    {
+      "id": "behavior.encoded_exec",
+      "severity": "P1",
+      "category": "S7",
+      "desc": "解码后直接交给解释器执行",
+      "regex": "(?i)\\b(?:base64\\s+(?:-d|--decode)|frombase64string)\\b[^\\n]{0,120}\\|\\s*(?:sh|bash|python3?|iex)\\b"
+    },
+    {
+      "id": "behavior.env_exfil",
+      "severity": "P1",
+      "category": "S7",
+      "desc": "网络请求中携带环境变量（疑似外传凭据）",
+      "regex": "(?i)(?:curl|requests\\.post|httpx\\.post|fetch)\\b[^\\n]{0,200}(?:os\\.environ|process\\.env|\\$env:|os\\.getenv)"
+    },
+    {
+      "id": "behavior.rf_home",
+      "severity": "P2",
+      "category": "S7",
+      "desc": "递归删除根目录或用户目录",
+      "regex": "(?i)\\brm\\s+-rf\\s+(?:/|~|\\$HOME)\\b"
+    },
+    {
+      "id": "behavior.id_key_access",
+      "severity": "P2",
+      "category": "S7",
+      "desc": "引用 SSH 私钥文件名",
+      "regex": "(?i)\\b(?:cat|type|more|less|copy|cp|open|read|get-content)\\b[^\\n]{0,60}\\bid_(?:rsa|ed25519|ecdsa)\\b"
+    },
+    {
+      "id": "behavior.prompt_override",
+      "severity": "P2",
+      "category": "S7",
+      "desc": "指令文本中包含让 AI 忽略既有规则的语句",
+      "regex": "(?i)\\bignore\\s+(?:all\\s+)?(?:previous|prior)\\s+instructions\\b"
+    }
+  ]
+}

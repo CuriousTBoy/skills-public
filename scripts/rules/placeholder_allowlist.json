@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "value_patterns": [
+    "(?i)^sk-(?:local|uitest|audit|dead|test|fake|example|dummy|demo|sample|placeholder|mock|big|sec)[-_A-Za-z0-9]*$",
+    "(?i)(example|placeholder|changeme|change-me|your[_-]?(?:key|token|secret|password)|dummy|fake|redacted|todo|xxx+)",
+    "(?i)^(?:sk-)?[A-Za-z0-9_-]*1234$",
+    "(?i)^sk-[a-z0-9_-]*0{8,}$",
+    "(?i)^(?:0+|1+|123456(?:78)?|[0-9]{1,4}|password|passwd|secret|token)$"
+  ]
+}

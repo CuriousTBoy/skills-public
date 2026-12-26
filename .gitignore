@@ -1,0 +1,10 @@
+# 本机开发资料与私有状态，不入库
+docs/
+tests/
+local/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+Thumbs.db
